@@ -11,9 +11,23 @@ export async function listAdminProducts() {
   });
 }
 
-export async function listActiveProducts() {
+export async function listActiveProducts(searchQuery?: string) {
+  const query = searchQuery?.trim();
+
   return prisma.product.findMany({
-    where: { isActive: true },
+    where: {
+      isActive: true,
+      ...(query
+        ? {
+            OR: [
+              { name: { contains: query, mode: "insensitive" } },
+              { description: { contains: query, mode: "insensitive" } },
+              { size: { contains: query, mode: "insensitive" } },
+              { category: { name: { contains: query, mode: "insensitive" } } },
+            ],
+          }
+        : {}),
+    },
     include: {
       category: true,
       images: { orderBy: { sortOrder: "asc" } },

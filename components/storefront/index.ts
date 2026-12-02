@@ -10,6 +10,7 @@ export { ProductCard } from "@/components/storefront/product-card";
 export { ProductGrid } from "@/components/storefront/product-grid";
 export { QuantitySelector } from "@/components/storefront/quantity-selector";
 export { SectionHeading } from "@/components/storefront/section-heading";
+export { ShopSearch } from "@/components/storefront/shop-search";
 export { StorefrontFooter } from "@/components/storefront/footer";
 export { StorefrontHeader } from "@/components/storefront/header";
 export { StorefrontShell } from "@/components/storefront/storefront-shell";
