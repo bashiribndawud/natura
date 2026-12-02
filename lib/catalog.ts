@@ -52,8 +52,10 @@ export function mapDbProduct(product: DbProduct): StorefrontProduct {
   };
 }
 
-export async function getStorefrontProducts(): Promise<StorefrontProduct[]> {
-  const products = await listActiveProducts();
+export async function getStorefrontProducts(
+  searchQuery?: string
+): Promise<StorefrontProduct[]> {
+  const products = await listActiveProducts(searchQuery);
   return products.map(mapDbProduct);
 }
 
