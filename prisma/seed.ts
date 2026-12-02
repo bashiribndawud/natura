@@ -56,9 +56,9 @@ async function seedSettings() {
       currencyCode: "NGN",
       currencySymbol: "₦",
       deliveryFeeKobo: nairaToKobo(2500),
-      bankName: process.env.STORE_BANK_NAME || "Demo Bank Nigeria",
-      accountName: process.env.STORE_ACCOUNT_NAME || "NATURA Natural Products",
-      accountNumber: process.env.STORE_ACCOUNT_NUMBER || "0123456789",
+      bankName: process.env.STORE_BANK_NAME || "Opay",
+      accountName: process.env.STORE_ACCOUNT_NAME || "Amirah Dolapo Bashir",
+      accountNumber: process.env.STORE_ACCOUNT_NUMBER || "8024326361",
       paymentInstructions:
         process.env.STORE_PAYMENT_INSTRUCTIONS ||
         "Transfer the exact order total to the account below. Use your order reference as the transfer narration. We will confirm payment shortly.",
@@ -79,9 +79,9 @@ async function seedSettings() {
       currencyCode: "NGN",
       currencySymbol: "₦",
       deliveryFeeKobo: nairaToKobo(2500),
-      bankName: process.env.STORE_BANK_NAME || "Demo Bank Nigeria",
-      accountName: process.env.STORE_ACCOUNT_NAME || "NATURA Natural Products",
-      accountNumber: process.env.STORE_ACCOUNT_NUMBER || "0123456789",
+      bankName: process.env.STORE_BANK_NAME || "Opay",
+      accountName: process.env.STORE_ACCOUNT_NAME || "Amirah Dolapo Bashir",
+      accountNumber: process.env.STORE_ACCOUNT_NUMBER || "8024326361",
       paymentInstructions:
         process.env.STORE_PAYMENT_INSTRUCTIONS ||
         "Transfer the exact order total to the account below. Use your order reference as the transfer narration. We will confirm payment shortly.",

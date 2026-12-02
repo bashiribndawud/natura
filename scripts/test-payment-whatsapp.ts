@@ -8,7 +8,7 @@ import { buildWhatsAppMessage } from "../lib/whatsapp/templates";
 import { createMockWhatsAppProvider } from "../lib/whatsapp/providers/mock";
 import { nairaToKobo } from "../lib/money";
 import {
-  generateOrderNumber,
+  buildNextOrderNumber,
   generatePaymentReference,
 } from "../lib/order-number";
 
@@ -31,7 +31,7 @@ async function main() {
   });
   assert(product, "Active product with stock required");
 
-  const orderNumber = generateOrderNumber();
+  const orderNumber = buildNextOrderNumber(null);
   const order = await prisma.order.create({
     data: {
       orderNumber,

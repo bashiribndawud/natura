@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { ShoppingBag } from "lucide-react";
+import { ShoppingCart } from "lucide-react";
 import { mainNav } from "@/config/navigation";
 import { useCart } from "@/hooks/use-cart";
 import { Button } from "@/components/ui/button";
@@ -43,7 +43,7 @@ export function StorefrontHeader() {
             asChild
           >
             <Link href="/cart">
-              <ShoppingBag className="size-5" strokeWidth={1.5} />
+              <ShoppingCart className="size-5" strokeWidth={1.5} />
               {isHydrated && itemCount > 0 ? (
                 <span className="absolute -top-0.5 -right-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-[10px] font-medium text-primary-foreground">
                   {itemCount > 99 ? "99+" : itemCount}

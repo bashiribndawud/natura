@@ -2,8 +2,9 @@ import "server-only";
 
 import { prisma } from "@/lib/db/prisma";
 import {
-  generateOrderNumber,
+  buildNextOrderNumber,
   generatePaymentReference,
+  getOrderDatePrefix,
 } from "@/lib/order-number";
 import { notifyOrderEvent } from "@/lib/whatsapp/notifications";
 
@@ -170,7 +171,13 @@ export async function placeGuestOrder(
       });
 
       const totalKobo = subtotalKobo + deliveryFeeKobo;
-      const orderNumber = generateOrderNumber();
+      const datePrefix = getOrderDatePrefix();
+      const latestSameDay = await tx.order.findFirst({
+        where: { orderNumber: { startsWith: `${datePrefix}-` } },
+        orderBy: { orderNumber: "desc" },
+        select: { orderNumber: true },
+      });
+      const orderNumber = buildNextOrderNumber(latestSameDay?.orderNumber);
 
       let customer = await tx.customer.findFirst({
         where: { phone: values.phone },
