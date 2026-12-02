@@ -27,8 +27,8 @@ Open [http://localhost:3000](http://localhost:3000) and admin at [/admin/login](
 
 | Name | Notes |
 | --- | --- |
-| `DATABASE_URL` | Supabase **transaction** pooler URI (port `6543`, with `?pgbouncer=true`) |
-| `DIRECT_URL` | Supabase **session** pooler URI (port `5432`) |
+| `DATABASE_URL` | Supabase **transaction** pooler URI (port `6543`, with `?pgbouncer=true`) — required at runtime |
+| `DIRECT_URL` | Supabase **session** pooler URI (port `5432`) — recommended; used by Prisma CLI |
 | `SESSION_SECRET` | Random string, at least 32 characters |
 | `NEXT_PUBLIC_SUPABASE_URL` | Supabase project URL |
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Supabase publishable key |
