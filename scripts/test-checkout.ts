@@ -2,7 +2,7 @@ import "dotenv/config";
 import { PrismaPg } from "@prisma/adapter-pg";
 import { PrismaClient } from "../lib/generated/prisma/client";
 import {
-  generateOrderNumber,
+  buildNextOrderNumber,
   generatePaymentReference,
 } from "../lib/order-number";
 
@@ -27,7 +27,7 @@ async function main() {
   const subtotalKobo = product.priceKobo * quantity;
   const deliveryFeeKobo = settings.deliveryFeeKobo;
   const totalKobo = subtotalKobo + deliveryFeeKobo;
-  const orderNumber = generateOrderNumber();
+  const orderNumber = buildNextOrderNumber(null);
 
   const order = await prisma.$transaction(async (tx) => {
     let customer = await tx.customer.findFirst({
