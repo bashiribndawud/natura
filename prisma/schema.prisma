@@ -1,0 +1,260 @@
+// NATURA e-commerce database schema
+// Prices are stored as integers in kobo (₦1 = 100 kobo).
+
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum OrderStatus {
+  PENDING
+  AWAITING_PAYMENT
+  PAID
+  PROCESSING
+  SHIPPED
+  DELIVERED
+  CANCELLED
+  REFUNDED
+}
+
+enum PaymentStatus {
+  PENDING
+  SUCCESS
+  FAILED
+  ABANDONED
+  REFUNDED
+}
+
+enum NotificationChannel {
+  WHATSAPP
+  EMAIL
+  SMS
+}
+
+enum NotificationStatus {
+  PENDING
+  SENT
+  FAILED
+}
+
+model Admin {
+  id                String    @id @default(cuid())
+  email             String    @unique
+  passwordHash      String
+  name              String
+  isActive          Boolean   @default(true)
+  createdAt         DateTime  @default(now())
+  updatedAt         DateTime  @updatedAt
+  verifiedPayments  Payment[]
+
+  @@index([isActive])
+  @@map("admins")
+}
+
+model Category {
+  id          String    @id @default(cuid())
+  name        String
+  slug        String    @unique
+  description String?
+  isActive    Boolean   @default(true)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  products    Product[]
+
+  @@index([isActive])
+  @@map("categories")
+}
+
+model Product {
+  id          String         @id @default(cuid())
+  name        String
+  slug        String         @unique
+  description String
+  /// Unit price in kobo (₦1 = 100 kobo)
+  priceKobo   Int
+  size        String?
+  stock       Int            @default(0)
+  lowStockAt  Int            @default(5)
+  isFeatured  Boolean        @default(false)
+  isActive    Boolean        @default(true)
+  categoryId  String
+  category    Category       @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  images      ProductImage[]
+  orderItems  OrderItem[]
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+
+  @@index([categoryId])
+  @@index([isActive, isFeatured])
+  @@index([stock])
+  @@map("products")
+}
+
+model ProductImage {
+  id        String   @id @default(cuid())
+  productId String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  url       String
+  alt       String?
+  sortOrder Int      @default(0)
+  createdAt DateTime @default(now())
+
+  @@index([productId, sortOrder])
+  @@map("product_images")
+}
+
+model Customer {
+  id        String   @id @default(cuid())
+  name      String
+  email     String?
+  phone     String?
+  whatsapp  String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  orders    Order[]
+
+  @@index([email])
+  @@index([phone])
+  @@index([whatsapp])
+  @@map("customers")
+}
+
+model Order {
+  id               String            @id @default(cuid())
+  orderNumber      String            @unique
+  /// Client-generated token used to prevent duplicate checkout submissions
+  checkoutToken    String            @unique
+  status           OrderStatus       @default(PENDING)
+  /// Sum of item line totals in kobo (server-calculated)
+  subtotalKobo     Int
+  /// Delivery fee in kobo at checkout time
+  deliveryFeeKobo  Int               @default(0)
+  /// Grand total in kobo (subtotal + delivery)
+  totalKobo        Int
+  customerId       String?
+  customer         Customer?         @relation(fields: [customerId], references: [id], onDelete: SetNull)
+  customerName     String?
+  customerEmail    String?
+  customerPhone    String?
+  customerWhatsapp String?
+  shippingAddress  String?
+  city             String?
+  state            String?
+  notes            String?
+  items            OrderItem[]
+  payments         Payment[]
+  notifications    NotificationLog[]
+  createdAt        DateTime          @default(now())
+  updatedAt        DateTime          @updatedAt
+
+  @@index([status])
+  @@index([customerId])
+  @@index([createdAt])
+  @@map("orders")
+}
+
+model OrderItem {
+  id            String   @id @default(cuid())
+  orderId       String
+  order         Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId     String?
+  product       Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+  /// Snapshot of product name at purchase time
+  productName   String
+  /// Snapshot of unit price in kobo at purchase time
+  unitPriceKobo Int
+  quantity      Int
+  size          String?
+  createdAt     DateTime @default(now())
+
+  @@index([orderId])
+  @@index([productId])
+  @@map("order_items")
+}
+
+model Payment {
+  id                 String        @id @default(cuid())
+  orderId            String
+  order              Order         @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  provider           String
+  status             PaymentStatus @default(PENDING)
+  /// Amount charged in kobo
+  amountKobo         Int
+  reference          String        @unique
+  /// Optional customer-uploaded transfer receipt / evidence URL (Cloudinary)
+  evidenceUrl        String?
+  /// Raw verification payload from the payment provider or admin confirmation
+  verificationData   Json?
+  verificationStatus String?
+  paidAt             DateTime?
+  /// When an administrator manually verified the payment
+  verifiedAt         DateTime?
+  verifiedByAdminId  String?
+  verifiedByAdmin    Admin?        @relation(fields: [verifiedByAdminId], references: [id], onDelete: SetNull)
+  createdAt          DateTime      @default(now())
+  updatedAt          DateTime      @updatedAt
+
+  @@index([orderId])
+  @@index([status])
+  @@index([provider])
+  @@index([verifiedByAdminId])
+  @@map("payments")
+}
+
+model StoreSettings {
+  id                  String   @id @default(cuid())
+  /// Singleton key — only one active settings row should exist
+  key                 String   @unique @default("default")
+  storeName           String
+  tagline             String?
+  description         String?
+  logoUrl             String?
+  contactEmail        String?
+  contactPhone        String?
+  whatsappNumber      String?
+  currencyCode        String   @default("NGN")
+  currencySymbol      String   @default("₦")
+  lowStockThreshold   Int      @default(5)
+  /// Flat delivery fee in kobo
+  deliveryFeeKobo     Int      @default(0)
+  bankName            String?
+  accountName         String?
+  accountNumber       String?
+  paymentInstructions String?
+  instagramUrl        String?
+  facebookUrl         String?
+  twitterUrl          String?
+  tiktokUrl           String?
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  @@map("store_settings")
+}
+
+model NotificationLog {
+  id               String              @id @default(cuid())
+  orderId          String?
+  order            Order?              @relation(fields: [orderId], references: [id], onDelete: SetNull)
+  channel          NotificationChannel
+  /// Logical event key used for dedupe (e.g. ORDER_RECEIVED)
+  eventType        String?
+  recipient        String
+  subject          String?
+  message          String
+  status           NotificationStatus  @default(PENDING)
+  providerResponse Json?
+  attemptCount     Int                 @default(1)
+  sentAt           DateTime?
+  createdAt        DateTime            @default(now())
+  updatedAt        DateTime            @updatedAt
+
+  @@index([orderId])
+  @@index([orderId, eventType, status])
+  @@index([channel, status])
+  @@index([createdAt])
+  @@map("notification_logs")
+}

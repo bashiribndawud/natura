@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1067" viewBox="0 0 800 1067" role="img" aria-label="Tapioca 500g placeholder">
+  <rect width="800" height="1067" fill="#F5F0E6"/>
+  <rect x="0" y="720" width="800" height="347" fill="#78866B" opacity="0.25"/>
+  <rect x="250" y="260" width="300" height="420" rx="18" fill="#FAF7F1" stroke="#354C3C" stroke-width="3"/>
+  <rect x="250" y="260" width="300" height="90" fill="#354C3C"/>
+  <circle cx="330" cy="500" r="14" fill="#D9C5A3"/>
+  <circle cx="390" cy="470" r="12" fill="#D9C5A3"/>
+  <circle cx="450" cy="520" r="16" fill="#D9C5A3"/>
+  <circle cx="360" cy="560" r="11" fill="#B97856" opacity="0.7"/>
+  <circle cx="430" cy="580" r="13" fill="#D9C5A3"/>
+  <circle cx="400" cy="510" r="10" fill="#B97856" opacity="0.55"/>
+  <text x="400" y="315" text-anchor="middle" font-family="Georgia, serif" font-size="28" fill="#F5F0E6">NATURA</text>
+  <text x="400" y="900" text-anchor="middle" font-family="Georgia, serif" font-size="36" fill="#292929">Tapioca</text>
+  <text x="400" y="945" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#78866B">500g</text>
+</svg>

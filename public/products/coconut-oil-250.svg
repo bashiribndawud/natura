@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="1067" viewBox="0 0 800 1067" role="img" aria-label="Pure Coconut Oil 250ml placeholder">
+  <rect width="800" height="1067" fill="#EBE4D6"/>
+  <rect x="0" y="700" width="800" height="367" fill="#D9C5A3"/>
+  <ellipse cx="400" cy="760" rx="210" ry="70" fill="#F5F0E6"/>
+  <rect x="310" y="280" width="180" height="480" rx="20" fill="#F5F0E6" stroke="#354C3C" stroke-width="3"/>
+  <rect x="330" y="320" width="140" height="300" rx="12" fill="#B97856" opacity="0.85"/>
+  <rect x="340" y="230" width="120" height="55" rx="8" fill="#354C3C"/>
+  <text x="400" y="490" text-anchor="middle" font-family="Georgia, serif" font-size="28" fill="#F5F0E6">NATURA</text>
+  <text x="400" y="900" text-anchor="middle" font-family="Georgia, serif" font-size="36" fill="#292929">Coconut Oil</text>
+  <text x="400" y="945" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" fill="#78866B">250ml</text>
+</svg>
